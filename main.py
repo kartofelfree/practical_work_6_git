@@ -1,3 +1,25 @@
+import random
+
+
+def create_manual(w, h):
+    arr = []
+    print("Ввод элементов (построчно):")
+    for i in range(h):
+        row = []
+        for j in range(w):
+            while True:
+                try:
+                    val = int(input(f"Элемент [{i}][{j}]: "))
+                    row.append(val)
+                    break
+                except ValueError:
+                    print("Введите целое число.")
+        arr.append(row)
+    return arr
+
+def create_auto(w, h):
+    return [[random.randint(0, 100) for _ in range(w)] for _ in range(h)]
+
 def input_size():
     try:
         w = int(input("Введите ширину (столбцы): "))
