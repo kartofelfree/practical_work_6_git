@@ -86,6 +86,26 @@ def func_28(matrix):
     if not uniques:
         print("Таких элементов нет.")
 
+
+def func_32(matrix):
+    """Удалить строку и столбец, на пересечении которых расположен минимальный элемент."""
+    min_val = matrix[0][0]
+    min_row, min_col = 0, 0
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] < min_val:
+                min_val = matrix[i][j]
+                min_row, min_col = i, j
+    print(f"Минимальный элемент: {min_val} на позиции [{min_row}][{min_col}]")
+
+    del matrix[min_row]
+    for i in range(len(matrix)):
+        del matrix[i][min_col]
+    print("Матрица после удаления строки и столбца:")
+    print_matrix(matrix)
+    return matrix
+
+
 def main():
     matrix = []
     width, height = 0, 0
