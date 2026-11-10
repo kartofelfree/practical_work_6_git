@@ -1,6 +1,13 @@
 import random
 
 
+def print_matrix(matrix):
+    if not matrix:
+        print("Массив пуст.")
+        return
+    for row in matrix:
+        print(" ".join(f"{x:4}" for x in row))
+
 def create_manual(w, h):
     arr = []
     print("Ввод элементов (построчно):")
