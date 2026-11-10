@@ -39,6 +39,19 @@ def input_size():
         print("Ошибка: введите целые числа.")
         return None, None
 
+def func_5(matrix):
+    """Вывести на экран элементы массива, кратные 5, и их индексы."""
+    print("Элементы, кратные 5:")
+    found = False
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] % 5 == 0:
+                print(f"  [{i}][{j}] = {matrix[i][j]}")
+                found = True
+    if not found:
+        print("  Таких элементов нет.")
+
+
 def main():
     matrix = []
     width, height = 0, 0
