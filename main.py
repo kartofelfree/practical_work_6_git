@@ -1,3 +1,15 @@
+def input_size():
+    try:
+        w = int(input("Введите ширину (столбцы): "))
+        h = int(input("Введите высоту (строки): "))
+        if w <= 0 or h <= 0:
+            print("Размеры должны быть больше нуля.")
+            return None, None
+        return w, h
+    except ValueError:
+        print("Ошибка: введите целые числа.")
+        return None, None
+
 def main():
     matrix = []
     width, height = 0, 0
