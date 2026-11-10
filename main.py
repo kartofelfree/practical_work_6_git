@@ -121,3 +121,11 @@ def main():
                     break
                 else:
                     print("Такой функции нет.")
+        elif choice == '5':
+            print("Выход из программы.")
+            break
+        else:
+            print("Неверный пункт меню.")
+
+if __name__ == "__main__":
+    main()
