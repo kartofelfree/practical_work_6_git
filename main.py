@@ -72,6 +72,20 @@ def func_24(matrix):
     print(f"Максимальный элемент: {max_val}")
     print(f"Его индексы: строка {max_row}, столбец {max_col}")
 
+
+def func_28(matrix):
+    """Найти все неповторяющиеся элементы двумерного массива."""
+    flat_list = [item for sublist in matrix for item in sublist]
+    # Считаем количество вхождений каждого элемента
+    counts = {}
+    for x in flat_list:
+        counts[x] = counts.get(x, 0) + 1
+
+    uniques = [x for x, count in counts.items() if count == 1]
+    print(f"Неповторяющиеся элементы: {uniques}")
+    if not uniques:
+        print("Таких элементов нет.")
+
 def main():
     matrix = []
     width, height = 0, 0
