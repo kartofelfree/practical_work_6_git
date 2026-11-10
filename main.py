@@ -1,16 +1,82 @@
-# This is a sample Python script.
+def main():
+    matrix = []
+    width, height = 0, 0
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+    while True:
+        print("\n--- ГЛАВНОЕ МЕНЮ ---")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
 
+        choice = input("Выберите пункт: ")
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+        if choice == '1':
+            width, height = input_size()
+            if width and height:
+                print(f"Размер задан: {width}x{height}")
+                matrix = []  # Сбрасываем старый массив
 
+        elif choice == '2':
+            if not width or not height:
+                print("Сначала задайте размер массива (п. 1).")
+                continue
+            while True:
+                print("\nСоздание массива:")
+                print("1. Вручную")
+                print("2. Автоматически")
+                print("3. Назад")
+                sub_choice = input("Выберите: ")
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+                if sub_choice == '1':
+                    matrix = create_manual(width, height)
+                    break
+                elif sub_choice == '2':
+                    matrix = create_auto(width, height)
+                    print("Массив создан автоматически.")
+                    break
+                elif sub_choice == '3':
+                    break
+                else:
+                    print("Неверный ввод.")
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+        elif choice == '3':
+            if not matrix:
+                print("Массив еще не создан.")
+            else:
+                print("\nТекущий массив:")
+                print_matrix(matrix)
+
+        elif choice == '4':
+            if not matrix:
+                print("Массив еще не создан.")
+                continue
+
+            while True:
+                print("\n--- ФУНКЦИИ ---")
+                print("5. Элементы, кратные 5, и их индексы")
+                print("17. Сортировка элементов каждого столбца")
+                print("24. Номер строки и столбца максимального элемента")
+                print("28. Все неповторяющиеся элементы")
+                print("32. Удалить строку и столбец с минимальным элементом")
+                print("0. Назад")
+
+                func_choice = input("Выберите функцию: ")
+
+                if func_choice == '5':
+                    func_5(matrix)
+                elif func_choice == '17':
+                    matrix = func_17(matrix)
+                elif func_choice == '24':
+                    func_24(matrix)
+                elif func_choice == '28':
+                    func_28(matrix)
+                elif func_choice == '32':
+                    matrix = func_32(matrix)
+                    width -= 1  # Корректируем размеры после удаления
+                    height -= 1
+                elif func_choice == '0':
+                    break
+                else:
+                    print("Такой функции нет.")
