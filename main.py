@@ -51,6 +51,14 @@ def func_5(matrix):
     if not found:
         print("  Таких элементов нет.")
 
+def func_17(matrix):
+    """Упорядочить по возрастанию элементы каждого столбца."""
+    transposed = list(zip(*matrix))
+    sorted_transposed = [sorted(col) for col in transposed]
+    result = [list(row) for row in zip(*sorted_transposed)]
+    print("Матрица с отсортированными столбцами:")
+    print_matrix(result)
+    return result
 
 def main():
     matrix = []
