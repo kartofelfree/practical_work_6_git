@@ -1,3 +1,5 @@
+'''Программа'''
+
 import random
 
 
@@ -76,7 +78,6 @@ def func_24(matrix):
 def func_28(matrix):
     """Найти все неповторяющиеся элементы двумерного массива."""
     flat_list = [item for sublist in matrix for item in sublist]
-    # Считаем количество вхождений каждого элемента
     counts = {}
     for x in flat_list:
         counts[x] = counts.get(x, 0) + 1
@@ -182,7 +183,7 @@ def main():
                     func_28(matrix)
                 elif func_choice == '32':
                     matrix = func_32(matrix)
-                    width -= 1  # Корректируем размеры после удаления
+                    width -= 1
                     height -= 1
                 elif func_choice == '0':
                     break
